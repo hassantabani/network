@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexusGrow – The All-in-One Partnership Management Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;0,9..40,800;0,9..40,900;1,9..40,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --bg:#ffffff;--bg2:#fdf3e7;--bg3:#fbe7d0;
+  --ink:#1d1712;--ink2:#3a3128;--muted:#776c5e;--muted2:#a89a86;
+  --accent:#f4631e;--accent-dk:#d6480a;--accent-lt:#fff0e4;
+  --teal:#0e8a72;--teal-lt:#e3f5ef;
+  --rose:#e0483f;
+  --amber:#f0a202;
+  --border:#f0e2cd;--border2:#e3cca7;
+  --shadow:0 2px 18px rgba(244,99,30,.08);
+  --shadow-md:0 10px 40px rgba(244,99,30,.14);
+  --shadow-lg:0 24px 70px rgba(244,99,30,.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);overflow-x:hidden;line-height:1.65}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{width:7px}
+::-webkit-scrollbar-track{background:#fbe9d6}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:4px}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:translateY(0)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes breathe{0%,100%{transform:scaleX(1) scaleY(1)}50%{transform:scaleX(1.06) scaleY(1.03)}}
+@keyframes marq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes marqRev{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+
+.fu{opacity:0;animation:fadeUp .75s ease forwards;animation-play-state:paused}
+.d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.28s}.d4{animation-delay:.38s}.d5{animation-delay:.48s}.d6{animation-delay:.58s}
+
+.container{max-width:1280px;margin:0 auto;padding:0 5%}
+.section{padding:110px 0}
+.bg-cream{background:var(--bg2)}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-weight:800;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:18px}
+.kicker::before{content:'';width:26px;height:2px;background:var(--accent)}
+.h1{font-size:clamp(2.6rem,5vw,4.4rem);font-weight:800;line-height:1.04;letter-spacing:-.025em}
+.h2{font-size:clamp(2rem,3.8vw,3rem);font-weight:800;line-height:1.1;letter-spacing:-.02em}
+.lead{font-size:1.1rem;color:var(--muted);line-height:1.85;max-width:640px}
+.eyebrow-wrap{max-width:780px}
+
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 30px;border-radius:100px;font-weight:800;font-size:.92rem;border:none;cursor:pointer;transition:all .25s}
+.btn-fill{background:var(--ink);color:#fff}
+.btn-fill:hover{background:var(--accent-dk);transform:translateY(-2px)}
+.btn-accent{background:var(--accent);color:#fff;box-shadow:0 8px 24px rgba(244,99,30,.35)}
+.btn-accent:hover{background:var(--accent-dk);transform:translateY(-2px)}
+.btn-line{border:2px solid var(--ink);color:var(--ink);background:transparent}
+.btn-line:hover{background:var(--ink);color:#fff}
+.btn-line-w{border:2px solid rgba(255,255,255,.4);color:#fff;background:transparent}
+.btn-line-w:hover{background:#fff;color:var(--ink)}
+.btn-teal{background:var(--teal);color:#fff;box-shadow:0 8px 24px rgba(14,138,114,.28)}
+.btn-teal:hover{background:#0a6e5a;transform:translateY(-2px)}
+
+/* HEADER */
+header{position:fixed;top:18px;left:0;right:0;z-index:1000;display:flex;justify-content:center}
+.nav-pill{display:flex;align-items:center;justify-content:space-between;gap:16px;width:min(1240px,94%);background:rgba(29,23,18,.94);backdrop-filter:blur(16px);border-radius:100px;padding:10px 12px 10px 26px;box-shadow:0 14px 40px rgba(29,23,18,.25)}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:1.18rem;color:#fff;white-space:nowrap}
+.logo i{color:var(--accent)}
+.nav-links{display:flex;gap:2px;align-items:center}
+.nav-links a{color:rgba(255,255,255,.75);font-size:.83rem;font-weight:700;padding:9px 12px;border-radius:100px;transition:all .2s;white-space:nowrap}
+.nav-links a:hover{background:rgba(255,255,255,.1);color:#fff}
+.nav-dropdown{position:relative}
+.nav-dropdown>a{display:flex;align-items:center;gap:5px}
+.nav-dropdown:hover .nav-submenu{opacity:1;pointer-events:all;transform:translateX(-50%) translateY(0)}
+.nav-submenu{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%) translateY(-8px);background:#fff;border-radius:16px;padding:10px;box-shadow:0 20px 60px rgba(0,0,0,.18);min-width:210px;opacity:0;pointer-events:none;transition:all .25s;z-index:100}
+.nav-submenu a{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:10px;color:var(--ink);font-size:.85rem;font-weight:700;transition:background .2s}
+.nav-submenu a:hover{background:var(--bg2);color:var(--accent)}
+.nav-submenu a i{width:16px;text-align:center}
+.nav-divider{width:1px;height:20px;background:rgba(255,255,255,.15);flex-shrink:0}
+.nav-cta-group{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.nav-cta{background:var(--accent);color:#fff;font-weight:800;font-size:.83rem;padding:10px 20px;border-radius:100px;display:flex;align-items:center;gap:7px;transition:background .2s;white-space:nowrap}
+.nav-cta:hover{background:#ff7a3d}
+.nav-cta-outline{color:rgba(255,255,255,.8);font-weight:700;font-size:.83rem;padding:10px 16px;border-radius:100px;border:1px solid rgba(255,255,255,.25);transition:all .2s;white-space:nowrap}
+.nav-cta-outline:hover{background:rgba(255,255,255,.1);color:#fff}
+
+/* HERO */
+.hero{padding:130px 0 0;position:relative;background:var(--bg2);overflow:hidden}
+.hero-blob{position:absolute;top:-180px;right:-160px;width:620px;height:620px;background:linear-gradient(135deg,var(--accent),var(--amber));opacity:.15;border-radius:50%;animation:breathe 6s ease-in-out infinite;pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:50px;align-items:center;position:relative;z-index:1}
+.hero-tagrow{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+.htag{background:#fff;border:1px solid var(--border2);border-radius:100px;padding:7px 16px;font-size:.76rem;font-weight:700;color:var(--ink2)}
+.hero h1 span.rl{display:block;overflow:hidden}
+.hero h1 .accent-word{color:var(--accent);font-style:italic}
+.hero-para{font-size:1.05rem;color:var(--muted);max-width:540px;margin:26px 0 34px;line-height:1.85}
+.hero-stats-row{display:flex;margin-top:50px;border-top:1px solid var(--border2);padding-top:26px}
+.hstat{flex:1;padding-right:20px;border-right:1px solid var(--border2);margin: 0px 5px 13px 5px;}
+.hstat:last-child{border-right:none}
+.hstat .v{font-size:1.55rem;font-weight:800;color:var(--ink)}
+.hstat .l{font-size:.74rem;color:var(--muted);font-weight:600;margin-top:2px}
+.hero-card-stack{position:relative;height:560px}
+.hcard{position:absolute;border-radius:24px;overflow:hidden}
+.hcard1{top:0;left:10%;width:100%;animation:float 7s ease-in-out infinite}
+.hcard1 .hc-pad{padding:10px;color:#fff;height:100%;display:flex;flex-direction:column;justify-content:space-between}
+.hcard2{bottom:0;left:0;width:62%;padding:22px;animation:float 6s 1s ease-in-out infinite;background:#fff;box-shadow:var(--shadow-lg);}
+.hcard3{bottom:40px;right:-60px;width:56%;padding:20px;animation:float 6.5s .5s ease-in-out infinite;border:2px solid var(--accent);background:#fff;box-shadow:var(--shadow-lg);}
+.hc-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.hc-name{font-weight:800;font-size:.9rem}
+.hc-sub{font-size:.72rem;color:var(--muted);margin-top:2px}
+.hc-pill{background:var(--teal-lt);color:var(--teal);font-size:.68rem;font-weight:800;padding:4px 11px;border-radius:100px}
+.hc-bignum{font-size:2rem;font-weight:800;color:var(--accent)}
+
+/* BRAND CAROUSEL */
+.brand-carousel-section{padding:52px 0;background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border)}
+.brand-carousel-label{text-align:center;font-size:.74rem;font-weight:800;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted2);margin-bottom:32px}
+.carousel-row{overflow:hidden;position:relative;margin-bottom:12px}
+.carousel-row:last-child{margin-bottom:0}
+.carousel-row::before,.carousel-row::after{content:'';position:absolute;top:0;bottom:0;width:120px;z-index:2;pointer-events:none}
+.carousel-row::before{left:0;background:linear-gradient(to right,#fff,transparent)}
+.carousel-row::after{right:0;background:linear-gradient(to left,#fff,transparent)}
+.carousel-track{display:flex;width:max-content;gap:12px}
+.carousel-track.fwd{animation:marq 32s linear infinite}
+.carousel-track.rev{animation:marqRev 28s linear infinite}
+.brand-chip{display:flex;align-items:center;gap:9px;background:#f8f5f1;border:1px solid var(--border);border-radius:100px;padding:9px 18px;white-space:nowrap;font-size:.8rem;font-weight:700;color:var(--ink2);cursor:pointer;transition:all .2s;flex-shrink:0}
+.brand-chip:hover{background:var(--accent-lt);border-color:var(--accent);color:var(--accent)}
+.brand-chip .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.brand-chip .rate{font-weight:500;color:var(--muted);font-size:.75rem}
+
+/* MARQUEE */
+.marq-strip{background:var(--ink);padding:20px 0;overflow:hidden}
+.marq-track{display:flex;width:max-content;animation:marq 26s linear infinite;gap:60px}
+.marq-track span{color:rgba(255,255,255,.4);font-weight:800;font-size:1.2rem;text-transform:uppercase;letter-spacing:1px;white-space:nowrap}
+.marq-track span i{color:var(--accent);margin-right:60px}
+
+/* ROLE SPLIT */
+.role-split{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--border2);border-radius:32px;overflow:hidden}
+.role-panel{padding:64px 52px;position:relative;overflow:hidden}
+.role-panel.pub{background:linear-gradient(155deg,var(--ink),#2d1e0e)}
+.role-panel.adv{background:linear-gradient(155deg,#0b3328,var(--teal))}
+.role-blob{position:absolute;width:380px;height:380px;border-radius:50%;opacity:.1;pointer-events:none}
+.role-panel.pub .role-blob{background:var(--accent);top:-80px;right:-80px}
+.role-panel.adv .role-blob{background:var(--amber);bottom:-100px;left:-100px}
+.role-tag{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);color:#fff;font-size:.72rem;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:7px 16px;border-radius:100px;margin-bottom:26px;border:1px solid rgba(255,255,255,.16)}
+.role-panel h3{font-size:clamp(1.6rem,2.3vw,2.1rem);font-weight:800;color:#fff;line-height:1.2;margin-bottom:16px}
+.role-lead{color:rgba(255,255,255,.6);font-size:.96rem;line-height:1.82;margin-bottom:30px;max-width:420px}
+.role-list{list-style:none;display:flex;flex-direction:column;gap:13px;margin-bottom:34px}
+.role-list li{display:flex;align-items:flex-start;gap:12px;color:rgba(255,255,255,.85);font-size:.91rem;font-weight:600;line-height:1.55}
+.role-list li i{margin-top:3px;flex-shrink:0;font-size:.88rem}
+.role-panel.pub .role-list li i{color:var(--accent)}
+.role-panel.adv .role-list li i{color:var(--amber)}
+.role-stats-strip{display:flex;border-top:1px solid rgba(255,255,255,.1);padding-top:24px;margin-bottom:28px}
+.role-stat{flex:1;padding-right:18px;border-right:1px solid rgba(255,255,255,.1)}
+.role-stat:last-child{border-right:none;padding-left:18px;padding-right:0}
+.role-stat .rv{font-size:1.4rem;font-weight:800}
+.role-stat .rl{font-size:.72rem;color:rgba(255,255,255,.46);margin-top:3px;font-weight:600}
+.role-panel.pub .role-stat .rv{color:var(--accent)}
+.role-panel.adv .role-stat .rv{color:var(--amber)}
+
+/* PROBLEM / NARRATIVE */
+.narrative{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px}
+.narrative-num{font-size:5rem;font-weight:800;-webkit-text-stroke:2px var(--accent);color:transparent;line-height:1;margin-bottom:10px}
+.narrative-list{display:flex;flex-direction:column;gap:32px}
+.nl-item{display:flex;gap:20px}
+.nl-num{flex-shrink:0;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.92rem}
+.nl-body h4{font-size:1.05rem;font-weight:800;margin-bottom:6px}
+.nl-body p{font-size:.91rem;color:var(--muted);line-height:1.75}
+
+/* BENTO */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(2,220px);gap:16px}
+.bento-card{border-radius:22px;padding:28px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;transition:transform .35s ease}
+.bento-card:hover{transform:translateY(-6px)}
+.b1{grid-column:span 2;grid-row:span 2;background:var(--ink);color:#fff}
+.b2{grid-column:span 2;background:var(--accent);color:#fff}
+.b3{grid-column:span 1;background:#fff;border:1px solid var(--border2)}
+.b4{grid-column:span 1;background:var(--amber);color:var(--ink)}
+.b5{grid-column:span 2;background:var(--teal);color:#fff}
+.bento-card i{font-size:1.6rem;opacity:.85}
+.bento-card h4{font-size:1.05rem;font-weight:800;margin-top:12px}
+.bento-card p{font-size:.83rem;opacity:.85;margin-top:7px;line-height:1.6}
+.b1 h4{font-size:1.45rem}
+.b1 p{font-size:.93rem;max-width:340px}
+
+/* TIMELINE */
+.timeline{position:relative;padding-left:60px}
+.timeline::before{content:'';position:absolute;left:23px;top:10px;bottom:10px;width:2px;background:var(--border2)}
+.tl-item{position:relative;padding-bottom:56px}
+.tl-item:last-child{padding-bottom:0}
+.tl-dot{position:absolute;left:-60px;top:0;width:46px;height:46px;border-radius:50%;background:#fff;border:2px solid var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;color:var(--accent);font-size:.82rem;z-index:1}
+.tl-card{background:#fff;border:1px solid var(--border);border-radius:20px;padding:28px 30px}
+.tl-card .tag{display:inline-block;background:var(--accent-lt);color:var(--accent);font-size:.7rem;font-weight:800;padding:4px 12px;border-radius:100px;margin-bottom:10px}
+.tl-card h4{font-size:1.2rem;font-weight:800;margin-bottom:9px}
+.tl-card p{color:var(--muted);font-size:.92rem;line-height:1.8;margin-bottom:14px}
+.tl-pts{display:flex;gap:8px;flex-wrap:wrap}
+.tl-pts span{background:var(--bg2);font-size:.76rem;font-weight:700;padding:5px 12px;border-radius:100px;color:var(--ink2)}
+
+/* ACCORDION */
+.acc-item{border-bottom:1px solid var(--border2)}
+.acc-head{display:flex;justify-content:space-between;align-items:center;padding:26px 0;cursor:pointer}
+.acc-head h3{font-size:1.25rem;font-weight:800;display:flex;align-items:center;gap:16px}
+.acc-num{font-size:.82rem;color:var(--accent);font-weight:800}
+.acc-icon{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center;transition:all .3s;flex-shrink:0}
+.acc-item.open .acc-icon{background:var(--accent);border-color:var(--accent);color:#fff;transform:rotate(45deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.acc-body-in{padding:0 0 34px;display:grid;grid-template-columns:1.3fr 1fr;gap:40px}
+.acc-body-in p{color:var(--muted);font-size:.95rem;line-height:1.85;margin-bottom:14px}
+.acc-stats{background:var(--bg2);border-radius:16px;padding:24px}
+.acc-stats .row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border)}
+.acc-stats .row:last-child{border-bottom:none}
+.acc-stats .row b{color:var(--accent);font-size:1rem}
+
+/* SPOTLIGHT */
+.spot-row{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;padding:76px 0;border-bottom:1px solid var(--border)}
+.spot-row:last-child{border-bottom:none}
+.spot-row.rev .spot-text{order:2}
+.spot-row.rev .spot-visual{order:1}
+.spot-visual{background:var(--bg2);border-radius:26px;padding:48px;display:flex;align-items:center;justify-content:center;min-height:320px;position:relative}
+.spot-visual>i{font-size:6.5rem;color:var(--accent);opacity:.15}
+.float-stat{position:absolute;background:#fff;border-radius:14px;box-shadow:var(--shadow-md);padding:14px 18px;animation:float 5s ease-in-out infinite}
+.float-stat.top{top:22px;right:22px}
+.float-stat.bot{bottom:22px;left:22px}
+.spot-text .tag{display:inline-block;background:var(--ink);color:#fff;font-size:.7rem;font-weight:800;padding:5px 14px;border-radius:100px;margin-bottom:16px}
+.spot-text h3{font-size:1.8rem;font-weight:800;margin-bottom:16px;line-height:1.22}
+.spot-text p{color:var(--muted);font-size:.97rem;line-height:1.85;margin-bottom:14px}
+.spot-text ul{list-style:none;margin-top:18px}
+.spot-text ul li{display:flex;gap:12px;margin-bottom:11px;font-size:.9rem;color:var(--ink2);font-weight:600}
+.spot-text ul li i{color:var(--accent);margin-top:3px}
+
+/* COMPARE TABLE */
+.cmp-wrap{overflow-x:auto;border-radius:22px;border:1px solid var(--border)}
+.cmp{width:100%;border-collapse:collapse;background:#fff;min-width:760px}
+.cmp th,.cmp td{padding:18px 20px;text-align:left;border-bottom:1px solid var(--border);font-size:.9rem}
+.cmp th{background:var(--ink);color:#fff;font-weight:800;font-size:.82rem}
+.cmp th.hl{background:var(--accent)}
+.cmp td.hl{background:var(--accent-lt);font-weight:700}
+.cmp tr:last-child td{border-bottom:none}
+.cmp .yes{color:var(--teal);font-weight:800}
+.cmp .no{color:var(--muted2)}
+.cmp td:first-child{font-weight:700;color:var(--ink2)}
+
+/* ROI CALCULATOR */
+.calc-box{background:var(--ink);border-radius:30px;padding:56px;display:grid;grid-template-columns:1fr 1fr;gap:56px;color:#fff;position:relative;overflow:hidden}
+.calc-box::before{content:'';position:absolute;top:-120px;left:-120px;width:340px;height:340px;background:radial-gradient(circle,rgba(244,99,30,.28),transparent 70%)}
+.calc-field{margin-bottom:26px;position:relative;z-index:1}
+.calc-field label{display:flex;justify-content:space-between;font-size:.83rem;font-weight:700;margin-bottom:10px;color:rgba(255,255,255,.68)}
+.calc-field label span{color:var(--accent);font-weight:800}
+.calc-field input[type=range]{width:100%;accent-color:var(--accent)}
+.calc-result{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:32px;position:relative;z-index:1}
+.calc-result .lbl{font-size:.76rem;color:rgba(255,255,255,.52);font-weight:700;text-transform:uppercase;letter-spacing:1px}
+.calc-result .big{font-size:2.8rem;font-weight:800;color:var(--accent);margin:8px 0 18px}
+.calc-result .row{display:flex;justify-content:space-between;padding:11px 0;border-top:1px solid rgba(255,255,255,.09);font-size:.9rem}
+
+/* REGION GRID */
+.region-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.region-card{background:#fff;border:1px solid var(--border);border-radius:18px;padding:24px;transition:all .3s}
+.region-card:hover{box-shadow:var(--shadow-md);transform:translateY(-5px);border-color:var(--accent)}
+.region-card .flag{font-size:1.7rem;margin-bottom:13px}
+.region-card h4{font-weight:800;font-size:.97rem;margin-bottom:5px}
+.region-card .num{font-size:1.5rem;font-weight:800;color:var(--accent);margin:8px 0 3px}
+.region-card .lbl{font-size:.74rem;color:var(--muted)}
+
+/* TESTIMONIAL */
+.testi-spot{background:var(--accent);border-radius:30px;padding:64px;color:#fff;position:relative;overflow:hidden}
+.testi-spot::before{content:'';position:absolute;inset:-30px;border-radius:40px;background:linear-gradient(135deg,var(--accent),var(--amber));opacity:.35;z-index:-1;animation:breathe 5s ease-in-out infinite}
+.ts-quote{font-size:1.5rem;font-weight:600;line-height:1.52;max-width:780px;margin-bottom:32px}
+.ts-author{display:flex;align-items:center;gap:16px}
+.ts-av{width:52px;height:52px;border-radius:50%;background:#fff;color:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800}
+.ts-dots{display:flex;gap:8px;margin-top:36px}
+.ts-dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.32);cursor:pointer;border:none}
+.ts-dot.active{background:#fff;width:24px;border-radius:5px}
+
+/* CASE STUDIES */
+.case-block{display:grid;grid-template-columns:.5fr 1.5fr;gap:48px;padding:48px 0;border-bottom:1px solid var(--border)}
+.case-block:last-child{border-bottom:none}
+.case-meta .industry{font-size:.76rem;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px}
+.case-meta h4{font-size:1.45rem;font-weight:800;line-height:1.25}
+.case-meta .stat-mini{margin-top:22px;display:flex;flex-direction:column;gap:10px}
+.case-meta .stat-mini b{font-size:1.45rem;color:var(--ink)}
+.case-meta .stat-mini span{font-size:.76rem;color:var(--muted)}
+.case-body p{color:var(--muted);font-size:.95rem;line-height:1.85;margin-bottom:13px}
+
+/* FAQ */
+.faq-item{border-bottom:1px solid var(--border2)}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:22px 0;cursor:pointer;font-weight:800;font-size:1rem}
+.faq-q i{transition:transform .3s;color:var(--accent);flex-shrink:0;margin-left:16px}
+.faq-item.open .faq-q i{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.faq-a p{padding-bottom:22px;color:var(--muted);font-size:.92rem;line-height:1.8;max-width:760px}
+
+/* RESOURCES */
+.res-list{display:flex;flex-direction:column}
+.res-item{display:grid;grid-template-columns:80px 1fr auto;gap:22px;align-items:center;padding:24px 0;border-bottom:1px solid var(--border);transition:all .2s}
+.res-item:hover{padding-left:10px}
+.res-num{font-size:1.5rem;font-weight:800;color:var(--border2)}
+.res-cat{font-size:.72rem;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px}
+.res-title{font-size:1.05rem;font-weight:800}
+.res-meta{font-size:.78rem;color:var(--muted);margin-top:4px}
+.res-arrow{width:40px;height:40px;border-radius:50%;border:2px solid var(--border2);display:flex;align-items:center;justify-content:center;transition:all .25s;flex-shrink:0}
+.res-item:hover .res-arrow{background:var(--accent);border-color:var(--accent);color:#fff}
+
+/* FINAL CTA */
+.final-cta{background:linear-gradient(135deg,#1d1712,#3a2414 60%,#6e3210);padding:120px 0;text-align:center;color:#fff;position:relative;overflow:hidden}
+.final-cta::before{content:'';position:absolute;top:-150px;left:50%;transform:translateX(-50%);width:700px;height:700px;background:radial-gradient(circle,rgba(244,99,30,.32),transparent 70%);animation:breathe 6s ease-in-out infinite}
+.final-cta h2,.final-cta .lead,.final-cta .btns,.final-cta .kicker-wrap{position:relative;z-index:1}
+.final-cta .lead{color:rgba(255,255,255,.62);margin:20px auto 0;text-align:center}
+.final-cta .btns{display:flex;gap:14px;justify-content:center;margin-top:38px;flex-wrap:wrap}
+
+/* FOOTER */
+footer{background:var(--ink);color:#fff;padding:84px 0 0}
+.foot-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr 1fr 1fr;gap:30px;padding-bottom:56px;border-bottom:1px solid rgba(255,255,255,.1)}
+.foot-brand p{color:rgba(255,255,255,.48);font-size:.88rem;line-height:1.8;max-width:280px;margin:14px 0 22px}
+.foot-news{display:flex;border-radius:100px;overflow:hidden;border:1px solid rgba(255,255,255,.18);max-width:300px}
+.foot-news input{flex:1;background:transparent;border:none;padding:11px 17px;color:#fff;font-size:.83rem;outline:none}
+.foot-news input::placeholder{color:rgba(255,255,255,.35)}
+.foot-news button{background:var(--accent);border:none;color:#fff;width:42px;cursor:pointer}
+.foot-col h5{font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;color:rgba(255,255,255,.36);margin-bottom:18px}
+.foot-col ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.foot-col ul li a{color:rgba(255,255,255,.58);font-size:.86rem;transition:color .2s}
+.foot-col ul li a:hover{color:var(--accent)}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;padding:22px 0;font-size:.78rem;color:rgba(255,255,255,.3);flex-wrap:wrap;gap:13px}
+
+@media(max-width:1100px){.foot-top{grid-template-columns:1fr 1fr 1fr}}
+@media(max-width:1000px){
+  .hero-grid,.narrative,.acc-body-in,.spot-row,.case-block,.calc-box,.role-split{grid-template-columns:1fr!important}
+  .spot-row.rev .spot-text,.spot-row.rev .spot-visual{order:0}
+  .bento{grid-template-columns:repeat(2,1fr);grid-template-rows:auto}
+  .b1{grid-column:span 2}
+  .region-grid{grid-template-columns:repeat(2,1fr)}
+  .hero-card-stack{display:none}
+  .nav-links{display:none}
+  .role-panel{padding:42px 30px}
+}
+@media(max-width:640px){
+  .region-grid,.bento{grid-template-columns:1fr}
+  .b1{grid-column:span 1}
+  .foot-top{grid-template-columns:1fr}
+  .hero-stats-row{flex-direction:column;gap:14px}
+  .hstat{border-right:none;border-bottom:1px solid var(--border2);padding-bottom:11px}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="nav-pill">
+    <a href="#" class="logo"><i class="fas fa-diamond"></i> NexusGrow</a>
+    <nav class="nav-links">
+      <div class="nav-dropdown">
+        <a href="#publishers">For Publishers <i class="fas fa-chevron-down" style="font-size:.58rem;opacity:.55"></i></a>
+        <div class="nav-submenu">
+          <a href="#publishers"><i class="fas fa-rocket" style="color:var(--accent)"></i> Join the Marketplace</a>
+          <a href="#publishers"><i class="fas fa-chart-line" style="color:var(--teal)"></i> Track Your Earnings</a>
+          <a href="#publishers"><i class="fas fa-handshake" style="color:var(--amber)"></i> Browse Programs</a>
+          <a href="#publishers"><i class="fas fa-wallet" style="color:var(--muted)"></i> Payout Options</a>
+        </div>
+      </div>
+      <div class="nav-dropdown">
+        <a href="#advertisers">For Advertisers <i class="fas fa-chevron-down" style="font-size:.58rem;opacity:.55"></i></a>
+        <div class="nav-submenu">
+          <a href="#advertisers"><i class="fas fa-bullseye" style="color:var(--accent)"></i> Launch a Program</a>
+          <a href="#advertisers"><i class="fas fa-users" style="color:var(--teal)"></i> Recruit Partners</a>
+          <a href="#advertisers"><i class="fas fa-shield-halved" style="color:var(--rose)"></i> Protect Revenue</a>
+          <a href="#advertisers"><i class="fas fa-globe" style="color:var(--amber)"></i> Global Payouts</a>
+        </div>
+      </div>
+      <a href="#process">How It Works</a>
+      <a href="#industries">Industries</a>
+      <div class="nav-divider"></div>
+      <a href="#faq" style="color:rgba(255,255,255,.48)">FAQ</a>
+    </nav>
+    <div class="nav-cta-group">
+      <a href="#" class="nav-cta-outline">Sign In</a>
+      <a href="#" class="nav-cta">Get Started <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-blob"></div>
+  <div class="container hero-grid">
+    <div>
+      <div class="hero-tagrow fu d1">
+        <div class="htag"><i class="fas fa-circle" style="color:var(--teal);font-size:.48rem"></i> 14,200+ active partner programs</div>
+        <div class="htag">Affiliates · Influencers · Referrals · All in one place</div>
+      </div>
+      <h1 class="h1">
+        <span class="rl fu d1">Manage every</span>
+        <span class="rl fu d2">partnership type.</span>
+        <span class="rl fu d3 accent-word">One platform.</span>
+        <span class="rl fu d4 accent-word">Total control.</span>
+      </h1>
+      <p class="hero-para fu d5">NexusGrow is the end-to-end partnership management platform that lets brands discover, recruit, contract, pay, and optimise every type of partner relationship — from affiliates and content creators to B2B referral networks — tracked, measured, and reported in one unified workspace.</p>
+      <div class="fu d6" style="display:flex;gap:12px;flex-wrap:wrap">
+        <a href="#advertisers" class="btn btn-fill">Start as an Advertiser <i class="fas fa-arrow-right"></i></a>
+        <a href="#publishers" class="btn btn-teal">Join as a Publisher <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="hero-stats-row fu d6">
+        <div class="hstat"><div class="v">$5.2B+</div><div class="l">Partner-driven revenue tracked</div></div>
+        <div class="hstat"><div class="v">312,000+</div><div class="l">Verified publishers on network</div></div>
+        <div class="hstat"><div class="v">118</div><div class="l">Countries supported</div></div>
+      </div>
+    </div>
+    <div class="hero-card-stack">
+      <div class="hcard hcard1">
+        
+          <img src="team.svg">
+          
+            
+           
+      </div>
+      <div class="hcard hcard2">
+        <div class="hc-row"><div class="hc-name">Priya Mehta<div class="hc-sub">Publisher · Approved 2 days ago</div></div></div>
+        <div style="font-size:.78rem;color:var(--muted);line-height:1.6">Matched to 6 brand programs within 48 hours of joining based on audience and content category.</div>
+      </div>
+      <div class="hcard hcard3">
+        <div class="hc-row"><span style="font-weight:800;font-size:.83rem">Fraud Shield blocked</span><i class="fas fa-shield-halved" style="color:var(--accent)"></i></div>
+        <div class="hc-bignum" style="font-size:1.5rem">214 events</div>
+        <div style="font-size:.76rem;color:var(--muted)">Invalid clicks stopped before payout — this week alone.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRAND CAROUSEL -->
+<div class="brand-carousel-section">
+  <div class="brand-carousel-label">Partner Network — Active Programs Available Now</div>
+  <div class="carousel-row"><div class="carousel-track fwd" id="track1"></div></div>
+  <div class="carousel-row"><div class="carousel-track rev" id="track2"></div></div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marq-strip">
+  <div class="marq-track">
+    <span><i class="fas fa-star"></i>Trusted by 14,200+ brands worldwide</span>
+    <span><i class="fas fa-star"></i>4.8/5 partner satisfaction score</span>
+    <span><i class="fas fa-star"></i>SOC 2 Type II certified</span>
+    <span><i class="fas fa-star"></i>Payments in 118 countries</span>
+    <span><i class="fas fa-star"></i>Trusted by 14,200+ brands worldwide</span>
+    <span><i class="fas fa-star"></i>4.8/5 partner satisfaction score</span>
+    <span><i class="fas fa-star"></i>SOC 2 Type II certified</span>
+    <span><i class="fas fa-star"></i>Payments in 118 countries</span>
+  </div>
+</div>
+
+<!-- PUBLISHERS + ADVERTISERS -->
+<section class="section" id="publishers">
+  <div class="container">
+    <div class="fu d1 eyebrow-wrap" style="margin-bottom:56px;text-align:center;max-width:100%">
+      <div class="kicker" style="justify-content:center">Built for both sides of the partnership</div>
+      <h2 class="h2" style="text-align:center">Publishers earn more. Advertisers grow faster.</h2>
+      <p class="lead" style="margin:14px auto 0;text-align:center">Whether you monetise an audience or build one through partners, NexusGrow gives you the tools, data, and infrastructure to do it at scale — without the operational headaches.</p>
+    </div>
+    <div class="role-split fu d2">
+      <!-- PUBLISHERS -->
+      <div class="role-panel pub">
+        <div class="role-blob"></div>
+        <div class="role-tag"><i class="fas fa-pen-nib"></i> For Publishers &amp; Creators</div>
+        <h3>Join 312,000+ publishers already earning through NexusGrow.</h3>
+        <p class="role-lead">Access thousands of brand programs across every category. Apply in minutes, get approved fast, and start earning — with full visibility into every click, conversion, and commission you generate.</p>
+        <ul class="role-list">
+          <li><i class="fas fa-check-circle"></i> Personalised program recommendations based on your audience and content niche</li>
+          <li><i class="fas fa-check-circle"></i> A single dashboard to manage all your partnerships, links, creatives, and earnings</li>
+          <li><i class="fas fa-check-circle"></i> Reliable, on-time payouts in your local currency via 9 payout methods</li>
+          <li><i class="fas fa-check-circle"></i> Complete earnings transparency — see exactly what you earned and why</li>
+          <li><i class="fas fa-check-circle"></i> A verified performance profile that opens doors to premium, invite-only brand programs</li>
+        </ul>
+        <div class="role-stats-strip">
+          <div class="role-stat"><div class="rv">$1.2B+</div><div class="rl">Paid to publishers</div></div>
+          <div class="role-stat"><div class="rv">99.97%</div><div class="rl">On-time payout rate</div></div>
+        </div>
+        <a href="#" class="btn btn-accent">Join the Publisher Network <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <!-- ADVERTISERS -->
+      <div class="role-panel adv" id="advertisers">
+        <div class="role-blob"></div>
+        <div class="role-tag"><i class="fas fa-bullseye"></i> For Advertisers &amp; Brands</div>
+        <h3>Discover, contract, and scale partner relationships that move your revenue line.</h3>
+        <p class="role-lead">Recruit the right partners from a verified marketplace, automate contracting and payouts, and get attribution you can actually trust — all without stitching together five different tools.</p>
+        <ul class="role-list">
+          <li><i class="fas fa-check-circle"></i> Discover partners from 312,000+ verified publishers filtered by niche, audience, and conversion history</li>
+          <li><i class="fas fa-check-circle"></i> Automate contracts, commission structures, and custom payout terms at any scale</li>
+          <li><i class="fas fa-check-circle"></i> Full-funnel attribution across every partner touchpoint — not just the last click</li>
+          <li><i class="fas fa-check-circle"></i> Built-in fraud protection that blocks invalid conversions before any payout is made</li>
+          <li><i class="fas fa-check-circle"></i> Detailed performance reporting your finance and leadership teams can act on</li>
+        </ul>
+        <div class="role-stats-strip">
+          <div class="role-stat"><div class="rv">41 days</div><div class="rl">Avg. time to first sale</div></div>
+          <div class="role-stat"><div class="rv">$210M+</div><div class="rl">Fraud blocked to date</div></div>
+        </div>
+        <a href="#" class="btn" style="background:#fff;color:var(--teal);font-weight:800">Launch Your Program <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section bg-cream" id="problem">
+  <div class="container narrative">
+    <div class="fu d1">
+      <div class="narrative-num">01</div>
+      <div class="kicker">Why Most Programs Stall</div>
+      <h2 class="h2">Partnership programs break down in predictable ways.</h2>
+      <p class="lead" style="margin-top:16px">The tools don't talk to each other. The reporting doesn't match. The best partners feel undervalued and go quiet. Sound familiar? These aren't unique problems — they're the standard experience of managing partnerships without purpose-built infrastructure.</p>
+    </div>
+    <div class="narrative-list fu d2">
+      <div class="nl-item">
+        <div class="nl-num">1</div>
+        <div class="nl-body">
+          <h4>Attribution that doesn't reflect reality</h4>
+          <p>Last-click logic gives all the credit to whichever partner touched the customer last — which usually means coupon sites and retargeting ads, not the content creator who drove the purchase decision three weeks earlier. Your best partners get paid less. They notice. They move on.</p>
+        </div>
+      </div>
+      <div class="nl-item">
+        <div class="nl-num">2</div>
+        <div class="nl-body">
+          <h4>Partner discovery that doesn't scale</h4>
+          <p>Most partnership teams still recruit manually — spreadsheets, cold emails, guesswork. It works until the program needs to grow past whatever one person can personally manage, which is usually fifty partners in. Scaling from there requires infrastructure, not effort.</p>
+        </div>
+      </div>
+      <div class="nl-item">
+        <div class="nl-num">3</div>
+        <div class="nl-body">
+          <h4>Fraud you only discover after paying for it</h4>
+          <p>Click stuffing, cookie dropping, and fake conversions inflate your payout totals every month. Most programs discover the problem during a quarterly audit — which means three months of margin has already been lost. Pre-payout detection is the only kind that actually protects you.</p>
+        </div>
+      </div>
+      <div class="nl-item">
+        <div class="nl-num">4</div>
+        <div class="nl-body">
+          <h4>Payouts that damage partner trust</h4>
+          <p>A payment that arrives late, in the wrong currency, or with an unexplained adjustment does more damage than you think. Partners talk. Reputation in a publisher network travels fast, and losing trust with a handful of high-performing partners is often the beginning of a program's decline.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENTO DIFFERENTIATORS -->
+<section class="section">
+  <div class="container">
+    <div class="fu d1 eyebrow-wrap" style="margin-bottom:48px">
+      <div class="kicker">The NexusGrow Difference</div>
+      <h2 class="h2">Everything your partnerships team needs. Nothing it doesn't.</h2>
+      <p class="lead" style="margin-top:13px">We built the platform around the workflows of partnerships managers, revenue teams, and finance leaders — not around what was easiest to build. That means every feature earns its place.</p>
+    </div>
+    <div class="bento fu d2">
+      <div class="bento-card b1">
+        <i class="fas fa-diagram-project"></i>
+        <div>
+          <h4>Full-funnel attribution you can show finance</h4>
+          <p>Every touchpoint in a customer journey — tracked, visualised, and documented. Choose from multiple attribution models or configure your own logic by product line. Every credit decision is explainable and exportable for audit.</p>
+        </div>
+      </div>
+      <div class="bento-card b2">
+        <i class="fas fa-magnifying-glass"></i>
+        <h4>Discover the right partners, not just available ones</h4>
+        <p>Filter 312,000+ verified publishers by audience, niche, past conversion rate, and content type — then invite the ones that match your program in minutes, not months.</p>
+      </div>
+      <div class="bento-card b3">
+        <i class="fas fa-shield-halved" style="color:var(--accent)"></i>
+        <h4>Fraud blocked before payout</h4>
+        <p>Behavioural and device-level detection catches invalid conversions in real time, before any commission is released.</p>
+      </div>
+      <div class="bento-card b4">
+        <i class="fas fa-globe"></i>
+        <h4>Pay anyone, anywhere</h4>
+        <p>Local currencies, compliant tax workflows, and 9 payout methods across 118 countries — handled automatically.</p>
+      </div>
+      <div class="bento-card b5">
+        <i class="fas fa-file-contract"></i>
+        <h4>Contracts and commission terms that actually get enforced</h4>
+        <p>Automate your partnership agreements, performance tiers, and payout schedules — so the rules you set are the rules that run, without manual intervention.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section class="section bg-cream" id="process">
+  <div class="container">
+    <div class="fu d1 eyebrow-wrap" style="margin-bottom:56px">
+      <div class="kicker">Getting Started</div>
+      <h2 class="h2">From signup to your first partner conversion in under six weeks.</h2>
+      <p class="lead" style="margin-top:13px">We've mapped this process across thousands of program launches. Here's what a realistic, well-executed rollout looks like — week by week, with honest milestones.</p>
+    </div>
+    <div class="timeline fu d2">
+      <div class="tl-item">
+        <div class="tl-dot">W1</div>
+        <div class="tl-card">
+          <div class="tag">Setup &amp; Tracking</div>
+          <h4>Install tracking, define your commission model, write your program brief</h4>
+          <p>We configure your tracking pixel or server-side integration, build out commission logic across your product catalogue, and create the program brief that tells publishers exactly what you're looking for and why working with you is worth their time. Most setups complete in three to five business days.</p>
+          <div class="tl-pts"><span>Tracking integration</span><span>Commission architecture</span><span>Program brief</span><span>Approval workflow</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">W3</div>
+        <div class="tl-card">
+          <div class="tag">Partner Recruitment</div>
+          <h4>First 50 targeted partner invitations go out</h4>
+          <p>Using your product category, target audience, and historical conversion data from similar programs on our network, we surface a hand-reviewed shortlist of publishers most likely to perform for you — and help you craft outreach messaging that gets a response, not a folder-filter.</p>
+          <div class="tl-pts"><span>Curated publisher shortlist</span><span>Outreach messaging</span><span>Negotiation support</span><span>Contract templates</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">W6</div>
+        <div class="tl-card">
+          <div class="tag">First Revenue</div>
+          <h4>Conversions begin — and attribution shows you what's actually working</h4>
+          <p>This is the week the programme stops being theoretical. Partner-attributed revenue starts appearing in your dashboard, and we run a calibration pass on your commission tiers — checking whether the payout model you launched with is correctly incentivising the partner behaviours that lead to high-value customers.</p>
+          <div class="tl-pts"><span>Live attribution reporting</span><span>Commission calibration</span><span>Fraud baseline review</span><span>Partner performance ranking</span></div>
+        </div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot">W12</div>
+        <div class="tl-card">
+          <div class="tag">Scaled &amp; Reportable</div>
+          <h4>Your partner channel becomes a line in the revenue report</h4>
+          <p>By week twelve, most programs have a core group of 30–60 reliably converting partners, a documented cost-per-acquisition below paid channels, and a clear picture of which partner types to recruit next. The channel stops being an experiment and starts being a dependency.</p>
+          <div class="tl-pts"><span>Quarterly business review</span><span>Expansion roadmap</span><span>Benchmark comparison</span><span>Tier-two recruitment plan</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INDUSTRIES -->
+<section class="section" id="industries">
+  <div class="container">
+    <div class="fu d1 eyebrow-wrap" style="margin-bottom:38px">
+      <div class="kicker">Purpose-Built by Industry</div>
+      <h2 class="h2">Partnership management that fits how your business actually works.</h2>
+      <p class="lead" style="margin-top:13px">The mechanics of a great affiliate programme look different for a DTC brand than they do for a SaaS company or a global agency. We've built workflows, commission logic, and reporting around what each model actually requires.</p>
+    </div>
+    <div class="fu d2" id="accWrap">
+      <div class="acc-item open">
+        <div class="acc-head"><h3><span class="acc-num">01</span> E-Commerce &amp; DTC Brands</h3><div class="acc-icon"><i class="fas fa-plus"></i></div></div>
+        <div class="acc-body">
+          <div class="acc-body-in">
+            <div>
+              <p>For consumer brands selling direct, the affiliate channel has become one of the top three customer acquisition sources — and the brands winning it have one thing in common: structured, well-managed programs with commission logic tied to real margins. NexusGrow handles SKU-level commissioning, return-adjusted payouts, and product feed syncing so your programme always reflects what's in stock, what's profitable, and what's worth promoting.</p>
+              <p>We also give you visibility into the coupon and cashback ecosystem — identifying which voucher codes are generating real incremental revenue versus pulling in customers who were already going to buy. That single insight typically recovers five to eight percent of margin on promo-heavy programs.</p>
+            </div>
+            <div class="acc-stats">
+              <div class="row">Average revenue lift<b>+38%</b></div>
+              <div class="row">Time to first sale<b>19 days</b></div>
+              <div class="row">Active e-com brands<b>4,100+</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head"><h3><span class="acc-num">02</span> SaaS &amp; Subscription Businesses</h3><div class="acc-icon"><i class="fas fa-plus"></i></div></div>
+        <div class="acc-body">
+          <div class="acc-body-in">
+            <div>
+              <p>Subscription businesses need commission models that reflect subscription economics — not a flat one-time payout that gives partners no incentive to drive retained, long-term customers. NexusGrow supports recurring revenue share, multi-tier commission structures, trial-to-paid attribution windows up to 180 days, and churn-adjusted clawbacks so commission reflects the revenue you actually keep.</p>
+              <p>Our integrations with usage-based billing platforms mean commission is calculated on collected revenue, not gross bookings — which matters significantly at scale and keeps your finance team from having to do reconciliation manually every month.</p>
+            </div>
+            <div class="acc-stats">
+              <div class="row">LTV-adjusted ROAS<b>6.4x</b></div>
+              <div class="row">Attribution window<b>up to 180 days</b></div>
+              <div class="row">Active SaaS programs<b>1,860+</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head"><h3><span class="acc-num">03</span> Performance &amp; Media Agencies</h3><div class="acc-icon"><i class="fas fa-plus"></i></div></div>
+        <div class="acc-body">
+          <div class="acc-body-in">
+            <div>
+              <p>Managing partner programs across multiple clients means living in multiple dashboards, rebuilding the same reports every month, and tracking down commission data from networks that weren't built for agency workflows. Our multi-client workspace gives every account manager a single login across unlimited brand accounts, with white-label reporting that ships under your agency's brand, not ours.</p>
+              <p>Agencies on NexusGrow also participate in our revenue-share program — a recurring percentage of every commission generated by client accounts you manage, paid automatically without manual invoicing. For agencies running ten or more programs, this becomes a meaningful revenue line in its own right.</p>
+            </div>
+            <div class="acc-stats">
+              <div class="row">Avg. brands per agency<b>22</b></div>
+              <div class="row">Reporting time saved<b>25 hrs/week</b></div>
+              <div class="row">Agency partners<b>340+</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="acc-item">
+        <div class="acc-head"><h3><span class="acc-num">04</span> Enterprise &amp; Global Brands</h3><div class="acc-icon"><i class="fas fa-plus"></i></div></div>
+        <div class="acc-body">
+          <div class="acc-body-in">
+            <div>
+              <p>At enterprise scale, the questions shift from "does this work?" to "can this pass legal, survive a compliance audit, and run without interrupting our existing martech stack?" We provide dedicated, isolated infrastructure, regional data residency, GDPR/CCPA/LGPD compliance tooling, and a technical account team that is available for the edge cases that no self-serve dashboard can handle.</p>
+              <p>Our API-first architecture means your existing data warehouse, CRM, and analytics stack stay the system of record. NexusGrow acts as the partnership execution layer that feeds clean, structured data into your infrastructure — not another silo your team has to manage separately.</p>
+            </div>
+            <div class="acc-stats">
+              <div class="row">Platform uptime SLA<b>99.99%</b></div>
+              <div class="row">Compliance coverage<b>GDPR / CCPA / LGPD</b></div>
+              <div class="row">Enterprise accounts<b>180+</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPOTLIGHT: PLATFORM FEATURES -->
+<section class="section bg-cream">
+  <div class="container">
+    <div class="fu d1 eyebrow-wrap" style="margin-bottom:16px">
+      <div class="kicker">Platform Capabilities</div>
+      <h2 class="h2">The core systems that run your programme.</h2>
+    </div>
+
+    <div class="spot-row fu d1">
+      <div class="spot-text">
+        <div class="tag">Discover &amp; Recruit</div>
+        <h3>Find the right partners before your competitors do.</h3>
+        <p>The NexusGrow marketplace gives you direct access to 312,000+ verified publishers, filtered by audience demographics, content niche, geographic reach, and verified conversion history from past programmes. Instead of cold outreach and guesswork, you recruit from a pool of partners who have already proven they can drive results in your category.</p>
+        <p>Our partnerships team also provides hand-reviewed shortlists for new programme launches — surfacing the ten to twenty publishers most likely to convert for your specific product and customer profile, based on data from comparable programmes already running on the network.</p>
+        <ul>
+          <li><i class="fas fa-check"></i> 40+ filterable data points per publisher profile</li>
+          <li><i class="fas fa-check"></i> In-platform outreach, negotiation, and contract tools</li>
+          <li><i class="fas fa-check"></i> Partner health scores based on verified performance history</li>
+        </ul>
+      </div>
+      <div class="spot-visual">
+        <img src="Discover.svg">
+        <div class="float-stat top"><b style="color:var(--teal);font-size:1.15rem">312K+</b><div style="font-size:.72rem;color:var(--muted)">Verified publishers</div></div>
+        <div class="float-stat bot"><b style="color:var(--accent);font-size:1.15rem">48 hrs</b><div style="font-size:.72rem;color:var(--muted)">To first partner match</div></div>
+      </div>
+    </div>
+
+    <div class="spot-row rev fu d2">
+      <div class="spot-text">
+        <div class="tag" style="background:var(--teal)">Track &amp; Attribute</div>
+        <h3>Attribution that shows the full customer journey — not just the final step.</h3>
+        <p>NexusGrow tracks every partner interaction across the customer journey — from the first content click to a comparison site visit to final checkout — and distributes credit based on actual influence rather than arbitrary rules. You choose the attribution model that fits your business, configure windows by product line, and see a complete touchpoint map for every converted customer.</p>
+        <p>Every attribution decision is logged, auditable, and exportable. If a partner disputes a credit calculation, you can show them the exact event log — which is the kind of transparency that builds the long-term trust that keeps your best partners promoting you.</p>
+        <ul>
+          <li><i class="fas fa-check"></i> First-click, last-click, linear, and custom attribution models</li>
+          <li><i class="fas fa-check"></i> Configurable attribution windows per product or partner type</li>
+          <li><i class="fas fa-check"></i> Full event log exportable for finance and compliance review</li>
+        </ul>
+      </div>
+      <div class="spot-visual">
+       <img src="marketing.svg">
+        <div class="float-stat top"><b style="color:var(--accent);font-size:1.15rem">94%</b><div style="font-size:.72rem;color:var(--muted)">Attribution match rate</div></div>
+        <div class="float-stat bot"><b style="color:var(--teal);font-size:1.15rem">6 touchpoints</b><div style="font-size:.72rem;color:var(--muted)">Avg. tracked per conversion</div></div>
+      </div>
+    </div>
+
+    <div class="spot-row fu d3">
+      <div class="spot-text">
+        <div class="tag" style="background:var(--rose)">Protect &amp; Monitor</div>
+        <h3>Stop paying for conversions that didn't happen.</h3>
+        <p>NexusGrow's Fraud Shield combines device fingerprinting, IP reputation scoring, click-velocity analysis, and behavioural pattern detection to identify invalid conversions and block them before any commission is released. You don't discover the damage in a quarterly audit — you prevent it from happening in the first place.</p>
+        <p>Every blocked event is logged with a clear explanation of what triggered the block, giving you a complete audit trail for partner disputes and compliance reviews. Publishers with clean records build verified trust scores that make them more attractive to premium advertisers.</p>
+        <ul>
+          <li><i class="fas fa-check"></i> Real-time pre-payout fraud interception — not retrospective clawbacks</li>
+          <li><i class="fas fa-check"></i> Detailed block log with reasoning for every flagged event</li>
+          <li><i class="fas fa-check"></i> Partner trust scoring based on verified historical behaviour</li>
+        </ul>
+      </div>
+      <div class="spot-visual">
+       <img src="security.svg">
+        <div class="float-stat top"><b style="color:var(--rose);font-size:1.15rem">$210M+</b><div style="font-size:.72rem;color:var(--muted)">Fraudulent payouts blocked</div></div>
+        <div class="float-stat bot"><b style="color:var(--ink);font-size:1.15rem">0.3%</b><div style="font-size:.72rem;color:var(--muted)">Average programme fraud rate</div></div>
+      </div>
+    </div>
+
+    <div class="spot-row rev fu d4">
+      <div class="spot-text">
+        <div class="tag" style="background:var(--amber);color:var(--ink)">Contract &amp; Pay</div>
+        <h3>Automate contracting, commissioning, and global payouts end to end.</h3>
+        <p>NexusGrow handles the contracting and payment operations that usually require a dedicated finance resource — automated commission calculation, flexible payment scheduling, and global payout infrastructure covering 118 countries, 9 payout methods, and local tax documentation requirements in every major market.</p>
+        <p>Build tiered commission structures, performance bonuses, and custom terms directly into your partner contracts. When those conditions are met, payouts trigger automatically — no manual processing, no reconciliation, no wire transfers your team has to track individually.</p>
+        <ul>
+          <li><i class="fas fa-check"></i> Automated commission calculation with tiered and bonus structures</li>
+          <li><i class="fas fa-check"></i> 9 payout methods including bank transfer, Wise, PayPal, and crypto</li>
+          <li><i class="fas fa-check"></i> Automated tax form collection — W-8, W-9, and local equivalents</li>
+        </ul>
+      </div>
+      <div class="spot-visual">
+        <img src="money.svg">
+        <div class="float-stat top"><b style="color:var(--amber);font-size:1.15rem">118</b><div style="font-size:.72rem;color:var(--muted)">Countries with native payouts</div></div>
+        <div class="float-stat bot"><b style="color:var(--accent);font-size:1.15rem">99.97%</b><div style="font-size:.72rem;color:var(--muted)">On-time payout rate</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE TABLE -->
+<section class="section">
+  <div class="container">
+    <div class="fu d1 eyebrow-wrap" style="margin-bottom:38px">
+      <div class="kicker">How We Compare</div>
+      <h2 class="h2">NexusGrow vs. legacy networks vs. building in-house.</h2>
+      <p class="lead" style="margin-top:13px">Most teams evaluate three options before choosing a partnership platform. Here's an honest breakdown of what each path actually delivers — and what it costs you in time, money, and control.</p>
+    </div>
+    <div class="cmp-wrap fu d2">
+      <table class="cmp">
+        <tr><th>Capability</th><th class="hl">NexusGrow</th><th>Legacy Affiliate Network</th><th>In-House Build</th></tr>
+        <tr><td>Multi-touch attribution</td><td class="hl yes"><i class="fas fa-check"></i> Configurable models</td><td class="no">Last-click only</td><td class="no">Months of engineering</td></tr>
+        <tr><td>Fraud detection</td><td class="hl yes"><i class="fas fa-check"></i> Pre-payout, real-time</td><td>Post-payout clawback</td><td class="no">Manual review or none</td></tr>
+        <tr><td>Global payouts — 118 countries</td><td class="hl yes"><i class="fas fa-check"></i> Native, automated</td><td>Limited region support</td><td class="no">Custom compliance build</td></tr>
+        <tr><td>Verified publisher marketplace</td><td class="hl yes"><i class="fas fa-check"></i> 312,000+ publishers</td><td>Smaller, unverified pools</td><td class="no">None included</td></tr>
+        <tr><td>Contract &amp; commission automation</td><td class="hl yes"><i class="fas fa-check"></i> Full lifecycle</td><td>Basic, manual overrides</td><td class="no">Build from scratch</td></tr>
+        <tr><td>Time to first programme launch</td><td class="hl yes">Under 7 days</td><td>2–4 weeks</td><td class="no">3–6+ months</td></tr>
+        <tr><td>Dedicated support</td><td class="hl yes"><i class="fas fa-check"></i> Included on all plans</td><td>Paid add-on or tiered</td><td class="no">Internal engineering only</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ROI CALCULATOR -->
+<section class="section bg-cream">
+  <div class="container">
+    <div class="fu d1 eyebrow-wrap" style="margin-bottom:46px">
+      <div class="kicker">Run the Numbers</div>
+      <h2 class="h2">Estimate what a partner channel could add to your revenue.</h2>
+      <p class="lead" style="margin-top:13px">Based on performance benchmarks from 14,000+ live programs on the NexusGrow network. Adjust the inputs to match your business and see a realistic projection for year one.</p>
+    </div>
+    <div class="calc-box fu d2">
+      <div>
+        <div class="calc-field">
+          <label>Current monthly revenue <span id="rv-out">$250,000</span></label>
+          <input type="range" id="rv" min="10000" max="2000000" step="10000" value="250000">
+        </div>
+        <div class="calc-field">
+          <label>Average order or contract value <span id="aov-out">$85</span></label>
+          <input type="range" id="aov" min="20" max="500" step="5" value="85">
+        </div>
+        <div class="calc-field">
+          <label>Target partner revenue share <span id="sh-out">15%</span></label>
+          <input type="range" id="sh" min="3" max="40" step="1" value="15">
+        </div>
+        <p style="font-size:.8rem;color:rgba(255,255,255,.45);margin-top:9px;line-height:1.7">Projections assume a 19-week ramp to target share, consistent with median programme performance across our network. Actual results vary by category and programme quality.</p>
+      </div>
+      <div class="calc-result">
+        <div class="lbl">Projected Year-1 Partner Revenue</div>
+        <div class="big" id="calc-big">$450,000</div>
+        <div class="row"><span>Est. partner-driven orders / mo</span><b id="calc-orders">529</b></div>
+        <div class="row"><span>Avg. commission cost / mo</span><b id="calc-comm">$45,000/mo</b></div>
+        <div class="row"><span>Net incremental revenue / mo</span><b id="calc-net">$405,000/mo</b></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL FOOTPRINT -->
+<section class="section">
+  <div class="container">
+    <div class="fu d1 eyebrow-wrap" style="margin-bottom:38px">
+      <div class="kicker">Global Network</div>
+      <h2 class="h2">Your partners are everywhere your customers are.</h2>
+      <p class="lead" style="margin-top:13px">With 312,000 verified publishers spanning every major market, NexusGrow lets you build a truly global partnership channel without a market-by-market recruitment operation.</p>
+    </div>
+    <div class="region-grid fu d2">
+      <div class="region-card"><div class="flag">🌎</div><h4>North America</h4><div class="num">128K+</div><div class="lbl">Active publishers</div></div>
+      <div class="region-card"><div class="flag">🌍</div><h4>Europe</h4><div class="num">96K+</div><div class="lbl">Active publishers</div></div>
+      <div class="region-card"><div class="flag">🌏</div><h4>Asia Pacific</h4><div class="num">62K+</div><div class="lbl">Active publishers</div></div>
+      <div class="region-card"><div class="flag">🌎</div><h4>Latin America</h4><div class="num">26K+</div><div class="lbl">Active publishers</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section bg-cream">
+  <div class="container">
+    <div class="testi-spot fu d1">
+      <div class="ts-quote" id="ts-text">"We moved our entire partner programme to NexusGrow in one quarter. The attribution reporting alone completely changed how we allocate commission — we found we'd been dramatically underpaying our mid-funnel content partners for over a year. Correcting that single thing took partner-driven revenue from $90K to $340K a month."</div>
+      <div class="ts-author">
+        <div class="ts-av" id="ts-av">AR</div>
+        <div>
+          <div style="font-weight:800;font-size:1rem" id="ts-name">Alex Reynolds</div>
+          <div style="opacity:.78;font-size:.84rem" id="ts-role">CMO, Luxe Apparels</div>
+        </div>
+      </div>
+      <div class="ts-dots" id="ts-dots">
+        <button class="ts-dot active"></button><button class="ts-dot"></button><button class="ts-dot"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<section class="section">
+  <div class="container">
+    <div class="fu d1 eyebrow-wrap" style="margin-bottom:28px">
+      <div class="kicker">Customer Stories</div>
+      <h2 class="h2">Real programmes. Real results. No cherry-picking.</h2>
+      <p class="lead" style="margin-top:13px">We picked these three because they illustrate very different starting points — a stalling DTC programme, a SaaS team chasing CAC reduction, and a travel brand with zero paid media budget.</p>
+    </div>
+    <div class="fu d2">
+      <div class="case-block">
+        <div class="case-meta">
+          <div class="industry">Fashion &amp; Retail</div>
+          <h4>StyleEdge — from 3% to 31% of total revenue in nine months</h4>
+          <div class="stat-mini"><div><b>580%</b><span> revenue growth</span></div><div><b>9 months</b><span> to results</span></div></div>
+        </div>
+        <div class="case-body">
+          <p>StyleEdge's affiliate channel was generating just 3% of revenue when they came to us — managed primarily through one spreadsheet, a coupon aggregator, and a part-time marketing coordinator. The biggest issue wasn't partner quality. It was commission logic: every partner was paid the same flat rate regardless of what kind of customer they sent, which meant the partners sending high-value repeat buyers were subsidising those sending one-time discount shoppers.</p>
+          <p>We rebuilt the commission structure around customer lifetime value tiers and used NexusGrow's discovery tools to recruit 180 fashion micro-creators with audiences that matched StyleEdge's customer profile. Within nine months, affiliate revenue had grown by 580% — becoming the brand's second-largest acquisition channel and the one with the highest average customer LTV in the business.</p>
+        </div>
+      </div>
+      <div class="case-block">
+        <div class="case-meta">
+          <div class="industry">SaaS &amp; Technology</div>
+          <h4>CloudBase — CAC down 62%, $3M ARR added through partners</h4>
+          <div class="stat-mini"><div><b>62%</b><span> CAC reduction</span></div><div><b>$3M</b><span> new ARR</span></div></div>
+        </div>
+        <div class="case-body">
+          <p>CloudBase, a B2B project management platform, had a paid-search CAC of $480 and a leadership team that had stopped believing the channel could keep scaling. We helped them build a structured affiliate programme targeting software review sites, productivity YouTubers, and B2B comparison platforms — channels where the audience is already evaluating tools and arrives with high purchase intent.</p>
+          <p>Because NexusGrow's attribution tracked the full 90-day SaaS evaluation cycle — not just a 7-day last-click window — partners were correctly credited for customers who evaluated, trialled, and converted weeks after the original referral. That single change in attribution logic increased measured partner revenue by 41% with no new spend, and gave the partnerships team data to justify doubling investment in the channel.</p>
+        </div>
+      </div>
+      <div class="case-block">
+        <div class="case-meta">
+          <div class="industry">Travel &amp; Hospitality</div>
+          <h4>WanderLux — 95 countries launched without a paid media team</h4>
+          <div class="stat-mini"><div><b>95</b><span> countries active</span></div><div><b>8.1x</b><span> programme ROAS</span></div></div>
+        </div>
+        <div class="case-body">
+          <p>WanderLux needed to establish booking volume across 95 markets simultaneously, without the capital or team size to run a paid media operation in each one. Using NexusGrow's global publisher marketplace, they recruited local travel bloggers, deal aggregators, and loyalty programme operators in every target market — with in-platform contracting and localised payout infrastructure handling the operational complexity automatically.</p>
+          <p>Region-specific compliance tooling covered local tax documentation, currency conversion, and partnership agreement requirements in each market without WanderLux needing local legal or finance resources. A five-person growth team ran what would normally require a market-entry operation many times its size — and delivered an 8.1x ROAS on the channel within the first year.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section bg-cream" id="faq">
+  <div class="container" style="max-width:920px">
+    <div class="fu d1" style="margin-bottom:38px">
+      <div class="kicker">Common Questions</div>
+      <h2 class="h2">Answers to the questions we hear most.</h2>
+    </div>
+    <div class="fu d2" id="faqWrap">
+      <div class="faq-item open">
+        <div class="faq-q">How quickly can we expect to see partner-driven revenue? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a"><p>Most programmes see their first attributed conversion within two to three weeks of launch. A stable, repeatable revenue pattern typically develops by the 90-day mark, assuming consistent outreach and a reasonably competitive commission structure. Highly seasonal or niche verticals sometimes take an additional four to six weeks to hit their stride — the limiting factor is usually how quickly your category's best publishers review and approve new programme applications.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How are commissions handled when an order is refunded or cancelled? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a"><p>Commission is automatically reversed when a tracked order is refunded or charged back within your configured reversal window. The adjustment appears in both your dashboard and the partner's earnings log with a clear explanation — so there's no ambiguity for either side. You can configure different reversal windows by product category, subscription term, or partner type to match how refunds actually work in your business.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can we migrate our existing partner programme without disruption? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a"><p>Yes. Our migration team handles the technical and operational transfer of your existing programme — importing partner relationships, historical commission data, and conversion history from most major affiliate networks. Most migrations complete within two to three weeks with zero tracking downtime, and your partners receive a transition communication explaining the move before any links or tracking methods change.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What types of partners can I recruit through NexusGrow? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a"><p>The NexusGrow marketplace includes content publishers, bloggers, review sites, comparison platforms, deal and cashback sites, social media creators, email newsletter operators, podcast hosts, mobile app developers, and B2B technology and service partners. You can filter by partner type, audience size, geographic focus, and performance history to build a programme that matches your acquisition strategy rather than whoever happened to apply.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How does NexusGrow handle international tax compliance and payout documentation? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a"><p>We automate tax form collection — including W-8 and W-9 for US programmes and local equivalents across 118 countries — as part of every publisher onboarding flow. Payout runs automatically apply the correct currency conversion, withholding rules, and documentation requirements for each partner's jurisdiction. Your finance team reviews and approves a single consolidated payout batch; we handle the local compliance mechanics for each individual payment.</p></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">What does fraud detection actually cover, and can partners see why they were blocked? <i class="fas fa-chevron-down"></i></div>
+        <div class="faq-a"><p>Our Fraud Shield covers device fingerprinting, IP reputation analysis, click-velocity patterns, conversion timing anomalies, and historical partner behavioural signals. When a conversion is flagged, it's held from payout with a logged explanation. You decide whether to release or reject it — and partners can see a summary of any blocks affecting their account, which keeps the process transparent and disputes manageable. We don't operate a black box that partners can't engage with.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESOURCES -->
+<section class="section">
+  <div class="container" style="max-width:980px">
+    <div class="fu d1" style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:28px;flex-wrap:wrap;gap:14px">
+      <div>
+        <div class="kicker">Partnership Intelligence</div>
+        <h2 class="h2">Guides for practitioners, not generalists.</h2>
+      </div>
+      <a href="#" class="btn btn-line">View All Resources</a>
+    </div>
+    <div class="res-list fu d2">
+      <div class="res-item">
+        <div class="res-num">01</div>
+        <div><div class="res-cat">Attribution</div><div class="res-title">Why last-click attribution consistently misprices your best partnership relationships</div><div class="res-meta">14 min · Research &amp; Data</div></div>
+        <div class="res-arrow"><i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="res-item">
+        <div class="res-num">02</div>
+        <div><div class="res-cat">Fraud Prevention</div><div class="res-title">The eight invalid traffic patterns we detect most and what they cost unprotected programs</div><div class="res-meta">11 min · Trust &amp; Safety</div></div>
+        <div class="res-arrow"><i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="res-item">
+        <div class="res-num">03</div>
+        <div><div class="res-cat">Commission Design</div><div class="res-title">Structuring commissions around LTV, not order value: a step-by-step guide for DTC brands</div><div class="res-meta">9 min · Programme Strategy</div></div>
+        <div class="res-arrow"><i class="fas fa-arrow-right"></i></div>
+      </div>
+      <div class="res-item">
+        <div class="res-num">04</div>
+        <div><div class="res-cat">Global Expansion</div><div class="res-title">Launching a partnership programme across multiple markets: compliance, currency, and sequencing</div><div class="res-meta">16 min · Global Operations</div></div>
+        <div class="res-arrow"><i class="fas fa-arrow-right"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <div class="container">
+    <div class="kicker-wrap"><div class="kicker" style="justify-content:center;display:flex;color:var(--amber)">Ready to get started?</div></div>
+    <h2 class="h1">The partners who could be<br>sending you customers right now<br>are on our network.</h2>
+    <p class="lead">312,000 of them. The question isn't whether the channel works — it's whether you have the infrastructure to run it properly.</p>
+    <div class="btns">
+      <a href="#advertisers" class="btn btn-accent">Launch a Programme <i class="fas fa-arrow-right"></i></a>
+      <a href="#publishers" class="btn btn-teal">Join as a Publisher <i class="fas fa-arrow-right"></i></a>
+      <a href="#" class="btn btn-line-w">Talk to Sales</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#" class="logo"><i class="fas fa-diamond"></i> NexusGrow</a>
+        <p>The end-to-end partnership management platform for brands, publishers, and agencies. Discover, contract, track, and pay — all in one place.</p>
+        <div class="foot-news">
+          <input type="email" placeholder="Get partnership insights">
+          <button><i class="fas fa-arrow-right"></i></button>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h5>Platform</h5>
+        <ul>
+          <li><a href="#">Discover &amp; Recruit</a></li>
+          <li><a href="#">Track &amp; Attribute</a></li>
+          <li><a href="#">Contract &amp; Pay</a></li>
+          <li><a href="#">Protect &amp; Monitor</a></li>
+          <li><a href="#">Reporting &amp; Optimise</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Publishers</h5>
+        <ul>
+          <li><a href="#publishers">Join the Network</a></li>
+          <li><a href="#publishers">Browse Programs</a></li>
+          <li><a href="#publishers">Earnings Dashboard</a></li>
+          <li><a href="#publishers">Payout Methods</a></li>
+          <li><a href="#">Publisher Resources</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Advertisers</h5>
+        <ul>
+          <li><a href="#advertisers">Launch a Program</a></li>
+          <li><a href="#advertisers">Recruit Partners</a></li>
+          <li><a href="#advertisers">Fraud Protection</a></li>
+          <li><a href="#advertisers">Global Payouts</a></li>
+          <li><a href="#">API &amp; Integrations</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Industries</h5>
+        <ul>
+          <li><a href="#">E-Commerce &amp; DTC</a></li>
+          <li><a href="#">SaaS &amp; Subscriptions</a></li>
+          <li><a href="#">Agencies</a></li>
+          <li><a href="#">Enterprise</a></li>
+          <li><a href="#">Travel &amp; Hospitality</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h5>Company</h5>
+        <ul>
+          <li><a href="#">About NexusGrow</a></li>
+          <li><a href="#">Why Partnerships</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press &amp; Media</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <div>© 2025 NexusGrow Inc. All rights reserved.</div>
+      <div>SOC 2 Type II · GDPR · CCPA · LGPD Compliant</div>
+      <div style="display:flex;gap:18px"><a href="#" style="color:inherit">Privacy</a><a href="#" style="color:inherit">Terms</a><a href="#" style="color:inherit">Cookies</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Fade-up
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.style.animationPlayState='running';obs.unobserve(e.target);}});
+},{threshold:.1});
+document.querySelectorAll('.fu').forEach(el=>obs.observe(el));
+
+// Brand Carousel
+const brands=[
+  {name:'Shopify Partners',rate:'$150 per referral',color:'#96BF48'},
+  {name:'eBay Enterprise',rate:'4–9% Commission',color:'#E53238'},
+  {name:'Booking.com',rate:'4% on every stay',color:'#003580'},
+  {name:'Samsung',rate:'Technology Affiliate',color:'#1428A0'},
+  {name:'Grammarly',rate:'$0.20 per free trial',color:'#15C39A'},
+  {name:'Airbnb',rate:'Travel Affiliate Network',color:'#FF5A5F'},
+  {name:'DigitalOcean',rate:'$25 per new customer',color:'#0080FF'},
+  {name:'HubSpot',rate:'$250–$1,000 per sale',color:'#FF7A59'},
+  {name:'G2 Crowd',rate:'B2B Review Affiliate',color:'#FF492C'},
+  {name:'Cloudflare',rate:'Technology Partner',color:'#F6821F'},
+  {name:'Canva Pro',rate:'$36 per Pro signup',color:'#00C4CC'},
+  {name:'Fiverr',rate:'$15–$150 per sale',color:'#1DBF73'},
+  {name:'Semrush',rate:'40% recurring commission',color:'#FF6C37'},
+  {name:'Coursera',rate:'45% per enrollment',color:'#0056D2'},
+  {name:'NordVPN',rate:'40% per subscription',color:'#4687FF'},
+  {name:'Teachable',rate:'30% recurring',color:'#00B29C'},
+  {name:'Wix',rate:'$100 per premium user',color:'#FAAD4D'},
+  {name:'ConvertKit',rate:'30% recurring',color:'#FB6970'},
+  {name:'Shopify Plus',rate:'Partner Program',color:'#5C6AC4'},
+  {name:'Bluehost',rate:'$65 per referral',color:'#2F6CB0'},
+];
+function buildChip(b){return`<div class="brand-chip"><span class="dot" style="background:${b.color}"></span>${b.name}<span class="rate">— ${b.rate}</span></div>`;}
+function populateTrack(id,items){
+  const el=document.getElementById(id);
+  const arr=[...items,...items,...items,...items];
+  el.innerHTML=arr.map(buildChip).join('');
+}
+const half=Math.ceil(brands.length/2);
+populateTrack('track1',brands.slice(0,half));
+populateTrack('track2',brands.slice(half));
+
+// Accordion
+document.querySelectorAll('#accWrap .acc-item').forEach(item=>{
+  item.querySelector('.acc-head').addEventListener('click',()=>{
+    const body=item.querySelector('.acc-body');
+    const wasOpen=item.classList.contains('open');
+    document.querySelectorAll('#accWrap .acc-item').forEach(i=>{i.classList.remove('open');i.querySelector('.acc-body').style.maxHeight=null;});
+    if(!wasOpen){item.classList.add('open');body.style.maxHeight=body.scrollHeight+'px';}
+  });
+});
+const fa=document.querySelector('#accWrap .acc-item.open .acc-body');
+if(fa)fa.style.maxHeight=fa.scrollHeight+'px';
+
+// FAQ
+document.querySelectorAll('#faqWrap .faq-item').forEach(item=>{
+  item.querySelector('.faq-q').addEventListener('click',()=>{
+    const body=item.querySelector('.faq-a');
+    const wasOpen=item.classList.contains('open');
+    item.classList.toggle('open');
+    body.style.maxHeight=wasOpen?null:body.scrollHeight+'px';
+  });
+});
+const ff=document.querySelector('#faqWrap .faq-item.open .faq-a');
+if(ff)ff.style.maxHeight=ff.scrollHeight+'px';
+
+// ROI Calc
+const rv=document.getElementById('rv'),aov=document.getElementById('aov'),sh=document.getElementById('sh');
+function fmt(n){return'$'+Math.round(n).toLocaleString();}
+function calc(){
+  const revenue=+rv.value,avgOrder=+aov.value,share=+sh.value/100;
+  document.getElementById('rv-out').textContent=fmt(revenue);
+  document.getElementById('aov-out').textContent='$'+avgOrder;
+  document.getElementById('sh-out').textContent=sh.value+'%';
+  document.getElementById('calc-big').textContent=fmt(revenue*12*share);
+  document.getElementById('calc-orders').textContent=Math.round((revenue*share)/avgOrder).toLocaleString();
+  document.getElementById('calc-comm').textContent=fmt(revenue*share*.10)+'/mo';
+  document.getElementById('calc-net').textContent=fmt(revenue*share*.90)+'/mo';
+}
+[rv,aov,sh].forEach(el=>el.addEventListener('input',calc));
+calc();
+
+// Testimonials
+const testimonials=[
+  {q:'"We moved our entire partner programme to NexusGrow in one quarter. The attribution reporting completely changed how we allocate commission — we found we\'d been dramatically underpaying our mid-funnel content partners. Correcting that single thing took partner-driven revenue from $90K to $340K a month."',n:'Alex Reynolds',r:'CMO, Luxe Apparels',a:'AR'},
+  {q:'"The Fraud Shield paid for the platform in the first month. We intercepted $45,000 in invalid conversions that our previous network\'s detection completely missed — conversions we would have paid out on without ever knowing they weren\'t real."',n:'Samuel Lee',r:'Head of Growth, TechNova',a:'SL'},
+  {q:'"Before NexusGrow, managing 40 client programmes meant eight different logins and every Sunday rebuilding reports. Now it\'s one workspace, automated white-label reporting, and around 25 hours a week back across my team — time we\'ve reinvested into actual programme growth."',n:'Maria Torres',r:'Director of Partnerships, GrowthLab Agency',a:'MT'}
+];
+let tIdx=0;
+const dots=document.querySelectorAll('#ts-dots .ts-dot');
+function showTesti(i){
+  tIdx=i;
+  document.getElementById('ts-text').textContent=testimonials[i].q;
+  document.getElementById('ts-name').textContent=testimonials[i].n;
+  document.getElementById('ts-role').textContent=testimonials[i].r;
+  document.getElementById('ts-av').textContent=testimonials[i].a;
+  dots.forEach((d,j)=>d.classList.toggle('active',j===i));
+}
+dots.forEach((d,i)=>d.addEventListener('click',()=>showTesti(i)));
+setInterval(()=>showTesti((tIdx+1)%testimonials.length),7000);
+</script>
+</body>
+</html>
